@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Quality Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 900px; margin: auto; }
+        .section { margin-bottom: 20px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        .toggle { cursor: pointer; color: blue; text-decoration: underline; }
+        .hidden { display: none; }
+        .search { margin-bottom: 10px; padding: 5px; width: 98%; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 8px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .help { font-size: 14px; color: gray; margin-top: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Code Quality Report</h1>
+        <div class="section">
+            <h2>Summary</h2>
+            <p><strong>Average Physical SLOC:</strong> <span id="avg-psloc"></span></p>
+            <p><strong>Average Logical SLOC:</strong> <span id="avg-lsloc"></span></p>
+            <p><strong>Average Maintainability:</strong> <span id="avg-maintainability"></span></p>
+            
+            <hr>
+            <span class="help">- Physical SLOC: Number of lines in source code (including comment lines and sometimes blank lines).<br></span>
+            <span class="help">- Logical SLOC: Number of lines that will be executed (executable statements).<br></span>
+            <span class="help">- Maintainability: A measure designed to track maintainability and indicate when it becomes less costly or less risky to rewrite the code instead of modifying it.<br></span>
+        </div>
+        
+        <input type="text" class="search" placeholder="Search files..." id="search">
+        
+        <div class="section">
+            <h2>File Reports</h2>
+            <div id="reports"></div>
+        </div>
+    </div>
+    
+    <script>
+        const codeComplexityReport = {
+  "summary": {
+    "total": {
+      "psloc": 2858,
+      "lsloc": 2161,
+      "maintainability": 3296.8010000000004
+    },
+    "average": {
+      "psloc": 56,
+      "lsloc": 42,
+      "maintainability": "64.64"
+    },
+    "goodMaintainabilityTotal": 2,
+    "goodMaintainabilityFiles": "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/App.jsx (87.56)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/Start.jsx (88.053)",
+    "moderateMaintainabilityTotal": 28,
+    "moderateMaintainabilityFiles": "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/DriverHome.jsx (64.113)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/ConfirmRidePopUp.jsx (64.411)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/UserLogin.jsx (65.389)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/services/user.services.js (66.381)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/WaitingForDriver.jsx (66.468)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/LocationSearchPanel.jsx (66.48)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/LookingForDriver.jsx (66.677)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/DriverSignup.jsx (66.886)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/UserSignup.jsx (67.17)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/ConfirmRide.jsx (67.281)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/context/DriverContext.jsx (67.334)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/UserProtectWrapper.jsx (67.562)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/DriverLogin.jsx (67.567)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/Riding.jsx (67.753)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/DriverProtectWrapper.jsx (67.9)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/FinishRide.jsx (69.218)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/context/UserContext.jsx (69.286)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/LiveTracking.jsx (69.286)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/server.js (69.322)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/DriverRiding.jsx (70.583)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/UserLogout.jsx (71.21)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/DriverLogout.jsx (71.21)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/vehiclePanel.jsx (75.689)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/DriverDetails.jsx (76.411)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/RidePopUp.jsx (76.643)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/context/SocketContext.jsx (76.943)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/db/db.js (79.206)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/main.jsx (82.922)",
+    "badMaintainabilityTotal": 15,
+    "badMaintainabilityFiles": "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/models/ride.model.js (47.517)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/middlewares/auth.middleware.js (50.794)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/controllers/ride.controller.js (50.836)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/controllers/driver.controller.js (52.34)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/controllers/user.controller.js (53.395)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/services/ride.service.js (53.959)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/controllers/map.controller.js (54.127)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/models/driver.model.js (55.805)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/app.js (56.105)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/services/maps.services.js (57.927)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/Home.jsx (60.523)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/models/user.model.js (61.55)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/services/driver.service.js (61.658)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/models/blacklistToken.model.js (61.728)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/socket.js (62.571)",
+    "goodCyclomaticTotal": 35,
+    "goodCyclomaticFiles": "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/models/ride.model.js (1)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/middlewares/auth.middleware.js (9)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/controllers/map.controller.js (7)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/models/driver.model.js (4)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/app.js (2)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/models/user.model.js (4)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/services/driver.service.js (10)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/models/blacklistToken.model.js (1)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/UserLogin.jsx (7)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/services/user.services.js (5)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/WaitingForDriver.jsx (7)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/LocationSearchPanel.jsx (8)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/LookingForDriver.jsx (7)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/UserSignup.jsx (9)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/ConfirmRide.jsx (8)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/context/DriverContext.jsx (3)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/UserProtectWrapper.jsx (8)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/DriverLogin.jsx (7)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/Riding.jsx (8)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/DriverProtectWrapper.jsx (8)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/FinishRide.jsx (9)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/context/UserContext.jsx (2)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/LiveTracking.jsx (9)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/server.js (4)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/DriverRiding.jsx (7)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/UserLogout.jsx (4)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/DriverLogout.jsx (4)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/vehiclePanel.jsx (7)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/DriverDetails.jsx (2)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/RidePopUp.jsx (9)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/context/SocketContext.jsx (5)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/db/db.js (4)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/main.jsx (1)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/App.jsx (2)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/Start.jsx (2)",
+    "moderateCyclomaticTotal": 8,
+    "moderateCyclomaticFiles": "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/controllers/ride.controller.js (13)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/controllers/driver.controller.js (12)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/controllers/user.controller.js (11)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/services/maps.services.js (17)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/socket.js (13)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/DriverHome.jsx (13)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/ConfirmRidePopUp.jsx (13)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/DriverSignup.jsx (13)",
+    "badCyclomaticTotal": 2,
+    "badCyclomaticFiles": "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/services/ride.service.js (26)\n/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/Home.jsx (34)",
+    "veryBadCyclomaticTotal": 0,
+    "veryBadCyclomaticFiles": ""
+  },
+  "reports": {
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/models/ride.model.js": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "47.52 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "50 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "39 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "1 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "147 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "825.36 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "8.78 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "7242.56 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.28 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "402.36 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/middlewares/auth.middleware.js": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "50.79 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "46 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "71 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "9 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "282 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "1672.47 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "19.5 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "32613.13 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.56 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "1811.84 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/controllers/ride.controller.js": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "50.84 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "106 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "183 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "13 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "646 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "4172.79 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "28.69 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "119703.52 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "1.39 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "6650.19 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/controllers/driver.controller.js": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "52.34 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "56 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "104 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "12 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "387 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "2432.45 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "20.3 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "49378.75 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.81 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "2743.26 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/controllers/user.controller.js": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "53.4 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "52 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "99 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "11 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "358 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "2201.61 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "17.14 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "37739.26 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.73 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "2096.63 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/services/ride.service.js": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "53.96 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "130 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "125 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "26 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "561 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "3781.96 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "32.99 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "124761.31 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "1.26 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "6931.18 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/controllers/map.controller.js": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "54.13 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "44 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "74 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "7 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "261 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "1465.44 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "21.08 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "30893.04 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.49 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "1716.28 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/models/driver.model.js": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "55.8 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "78 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "71 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "4 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "267 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "1711.31 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "11.18 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "19129.13 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.57 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "1062.73 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/app.js": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "56.1 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "25 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "39 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "2 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "139 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "763.37 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "6.91 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "5273.26 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.25 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "292.96 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/services/maps.services.js": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "57.93 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "82 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "81 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "17 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "355 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "2281.32 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "29.73 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "67833.74 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.76 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "3768.54 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/Home.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "60.52 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "310 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "201 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "34 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "839 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "6187.66 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "32.88 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "203424.59 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "2.06 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "11301.37 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/models/user.model.js": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "61.55 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "42 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "44 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "4 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "169 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "1002.29 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "10.41 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "10432.05 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.33 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "579.56 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/services/driver.service.js": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "61.66 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "30 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "19 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "10 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "82 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "413.64 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "14.95 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "6183.92 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.14 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "343.55 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/models/blacklistToken.model.js": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "61.73 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "14 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "13 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "1 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "50 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "240.37 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "4.5 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "1081.65 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.08 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "60.09 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/socket.js": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "62.57 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "48 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "59 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "13 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "226 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "1375.77 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "23.46 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "32274.36 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.46 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "1793.02 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/DriverHome.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "64.11 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "136 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "79 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "13 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "322 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "2157.54 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "14.92 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "32181.31 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.72 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "1787.85 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/ConfirmRidePopUp.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "64.41 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "106 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "38 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "13 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "296 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "2029.96 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "20.1 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "40810.7 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.68 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "2267.26 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/UserLogin.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "65.39 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "73 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "43 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "7 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "176 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "1089.41 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "15.33 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "16701.03 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.36 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "927.84 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/services/user.services.js": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "66.38 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "13 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "14 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "5 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "52 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "249.98 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "12.13 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "3033.12 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.08 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "168.51 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/WaitingForDriver.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "66.47 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "53 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "17 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "7 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "161 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "947.11 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "12.77 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "12090.71 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.32 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "671.71 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/LocationSearchPanel.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "66.48 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "45 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "34 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "8 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "126 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "747.27 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "12.62 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "9432.25 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.25 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "524.01 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/LookingForDriver.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "66.68 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "47 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "17 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "7 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "141 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "787.48 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "13.83 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "10893.47 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.26 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "605.19 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/DriverSignup.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "66.89 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "164 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "72 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "13 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "338 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "2240.72 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "16.72 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "37459.61 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.75 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "2081.09 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/UserSignup.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "67.17 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "102 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "49 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "9 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "222 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "1399.44 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "13.89 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "19441.44 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.47 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "1080.08 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/ConfirmRide.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "67.28 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "52 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "22 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "8 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "161 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "917.77 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "14.1 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "12940.57 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.31 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "718.92 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/context/DriverContext.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "67.33 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "25 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "22 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "3 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "68 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "311.78 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "9.5 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "2961.89 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.1 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "164.55 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/UserProtectWrapper.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "67.56 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "40 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "32 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "8 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "116 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "667.57 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "10.96 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "7317.56 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.22 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "406.53 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/DriverLogin.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "67.57 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "64 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "37 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "7 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "154 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "927.45 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "12.35 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "11456.67 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.31 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "636.48 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/Riding.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "67.75 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "67 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "15 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "8 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "146 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "897.86 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "12.33 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "11068.49 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.3 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "614.92 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/DriverProtectWrapper.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "67.9 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "37 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "31 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "8 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "113 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "644.15 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "11.15 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "7181.4 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.21 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "398.97 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/FinishRide.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "69.22 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "79 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "16 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "9 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "201 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "1298.35 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "16.52 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "21450.13 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.43 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "1191.67 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/context/UserContext.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "69.29 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "19 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "13 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "2 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "40 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "175.69 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "7.5 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "1317.69 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.06 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "73.2 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/LiveTracking.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "69.29 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "56 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "50 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "9 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "169 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "938.73 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "13.29 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "12477.23 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.31 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "693.18 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/server.js": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "69.32 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "15 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "18 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "4 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "73 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "371.38 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "7.02 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "2607.12 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.12 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "144.84 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/DriverRiding.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "70.58 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "62 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "25 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "7 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "97 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "544.63 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "9.93 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "5408.45 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.18 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "300.47 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/UserLogout.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "71.21 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "21 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "15 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "4 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "62 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "318.02 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "7.57 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "2405.86 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.11 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "133.66 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/DriverLogout.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "71.21 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "21 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "15 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "4 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "62 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "318.02 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "7.57 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "2405.86 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.11 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "133.66 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/vehiclePanel.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "75.69 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "57 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "18 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "7 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "105 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "554.97 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "10.8 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "5993.65 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.18 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "332.98 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/DriverDetails.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "76.41 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "41 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "6 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "2 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "48 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "235.53 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "6.18 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "1456.01 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.08 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "80.89 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/components/RidePopUp.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "76.64 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "70 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "11 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "9 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "159 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "950.39 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "12.48 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "11861.57 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.32 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "658.98 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/context/SocketContext.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "76.94 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "26 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "16 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "5 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "57 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "274.02 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "7.5 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "2055.14 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.09 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "114.17 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Backend/db/db.js": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "79.21 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "9 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "12 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "4 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "41 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "182.84 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "3.94 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "719.92 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.06 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "40 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/main.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "82.92 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "22 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "3 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "1 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "10 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "28.07 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "1 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "28.07 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.01 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "1.56 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/App.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "87.56 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "64 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "3 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "2 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "17 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "68 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "2.17 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "147.33 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.02 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "8.19 s"
+      }
+    ],
+    "/Users/Dell/OneDrive/Desktop/Pranjal Uber/RideOnDemand/Frontend/src/pages/Start.jsx": [
+      {
+        "title": "Maintainability Index IM (%)",
+        "score": "88.05 %"
+      },
+      {
+        "title": "Number of lines in source code (physical SLOC)",
+        "score": "16 "
+      },
+      {
+        "title": "Number of lines that will be executed (logical SLOC)",
+        "score": "3 "
+      },
+      {
+        "title": "Cyclomatic Complexity",
+        "score": "2 "
+      },
+      {
+        "title": "Program Length (N)",
+        "score": "14 "
+      },
+      {
+        "title": "Program Volume (V)",
+        "score": "51.81 bit"
+      },
+      {
+        "title": "Difficulty Level (D)",
+        "score": "2.22 "
+      },
+      {
+        "title": "Implementation Effort (E) or Understanding",
+        "score": "115.13 bit"
+      },
+      {
+        "title": "Number of estimated bugs in a module or function (B)",
+        "score": "0.02 "
+      },
+      {
+        "title": "Time (T) to implement or understand the program",
+        "score": "6.4 s"
+      }
+    ]
+  }
+};
+
+        // Fill summary data
+        if (codeComplexityReport?.summary?.average) {
+            document.getElementById("avg-psloc").textContent = codeComplexityReport.summary.average.psloc;
+            document.getElementById("avg-psloc").textContent += ' physical statements';
+            
+            document.getElementById("avg-lsloc").textContent = codeComplexityReport.summary.average.lsloc;
+            document.getElementById("avg-lsloc").textContent += ' logical statements';
+            
+            document.getElementById("avg-maintainability").textContent = codeComplexityReport.summary.average.maintainability;
+            document.getElementById("avg-maintainability").textContent += ' %';
+        }
+
+        // Populate File Reports
+        if (codeComplexityReport?.reports && Object.keys(codeComplexityReport.reports).length !== 0) {
+            const reportsDiv = document.getElementById("reports");
+
+            Object.entries(codeComplexityReport.reports).forEach(([file, metrics]) => {
+                const fileDiv = document.createElement("div");
+                fileDiv.classList.add("section");
+
+                // Create file header with toggle button
+                const fileHeader = document.createElement("h3");
+                fileHeader.textContent = file;
+                const toggleSpan = document.createElement("span");
+                toggleSpan.className = "toggle";
+                toggleSpan.textContent = "▶ ";
+                fileHeader.prepend(toggleSpan);
+                fileHeader.onclick = function () {
+                    const details = fileDiv.querySelector(".details");
+                    details.classList.toggle("hidden");
+                    this.querySelector(".toggle").textContent = details.classList.contains("hidden") ? "▶" : "▼";
+                };
+                fileDiv.appendChild(fileHeader);
+
+                // Create details section with metrics table
+                const detailsDiv = document.createElement("div");
+                detailsDiv.classList.add("details", "hidden");
+
+                const table = document.createElement("table");
+                table.innerHTML = `<tr><th>Metric</th><th>Score</th></tr>`;
+                metrics.forEach(metric => {
+                    const row = document.createElement("tr");
+                    row.innerHTML = `<td>${metric.title}</td><td>${metric.score}</td>`;
+                    table.appendChild(row);
+                });
+                detailsDiv.appendChild(table);
+                fileDiv.appendChild(detailsDiv);
+
+                reportsDiv.appendChild(fileDiv);
+            });
+
+            // Implement Search Feature
+            document.getElementById("search").addEventListener("input", function () {
+                const searchText = this.value.toLowerCase();
+                document.querySelectorAll(".section h3").forEach(h3 => {
+                    h3.parentElement.style.display = h3.textContent.toLowerCase().includes(searchText) ? "block" : "none";
+                });
+            });
+        }
+    </script>
+</body>
+</html>
